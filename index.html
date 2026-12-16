@@ -467,91 +467,60 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   let S = null;
 
   function seed() {
-    const d = (id, name, color, slot) => ({ id, name, color, slot });
+    const d = (id, name, color, slot) => ({ id, name, color, slot, demo: true });
     const dep = [
-      d('d_man', 'الإدارة', '#f0b429', 'z1'),
-      d('d_ops', 'التشغيل', '#5cc8ff', 'z2'),
-      d('d_prod', 'الإنتاج والتسليم', '#3ecf8e', 'z3'),
-      d('d_sup', 'خدمة العملاء', '#b48bff', 'z4'),
-      d('d_mkt', 'التسويق والمبيعات', '#ff8a5c', 'z5'),
-      d('d_chan', 'إدارة القنوات والصفحات', '#ff7a9c', 'z6'),
-      d('d_income', 'البحث عن دخل ومهام', '#9ad14b', 'z7'),
-      d('d_mine', 'التعدين والأرباح الرقمية', '#7aa2ff', 'z8')
+      d('d_chan', 'إدارة القنوات والصفحات', '#ff7a9c', 'z1'),
+      d('d_income', 'البحث عن دخل ومهام', '#9ad14b', 'z5'),
+      d('d_mine', 'التعدين والأرباح الرقمية', '#7aa2ff', 'z3')
     ];
     const projects = [
-      { id: 'p1', name: 'هوديز الكابلز', client: 'عملاء مباشرين' },
-      { id: 'p2', name: 'علب الهدايا', client: 'عملاء مباشرين' },
-      { id: 'p3', name: 'المتجر الإلكتروني', client: 'المتجر' },
-      { id: 'p4', name: 'قنوات المحتوى', client: 'داخلي' },
-      { id: 'p5', name: 'دخل إضافي', client: 'داخلي' }
+      { id: 'p4', name: 'قنوات المحتوى', client: 'داخلي', demo: true },
+      { id: 'p5', name: 'دخل إضافي', client: 'داخلي', demo: true },
+      { id: 'p6', name: 'التعدين', client: 'داخلي', demo: true }
     ];
     const people = [
-      { id: 'u_owner', name: 'محمد', title: 'المالك', deptId: 'd_man', kind: 'owner', access: 'owner', avail: 'available',
-        resp: 'بيتابع كل حاجة: الأوردرات، التسليم، والمصاريف.', deliverables: 'القرار النهائي لكل قسم', color: '#f0b429' },
-      { id: 'u_d1', name: 'ديمو · التشغيل', title: 'مسؤول التشغيل', deptId: 'd_ops', kind: 'demo', access: 'team', avail: 'available',
-        resp: 'متابعة الأوردرات اليومية والتنسيق مع الشحن.', deliverables: 'جدول شحن يومي للإنتاج', color: '#5cc8ff' },
-      { id: 'u_d2', name: 'ديمو · الإنتاج', title: 'مسؤول الإنتاج', deptId: 'd_prod', kind: 'demo', access: 'team', avail: 'busy',
-        resp: 'تجهيز الطلبات ومراجعة الجودة قبل التسليم.', deliverables: 'طلبات جاهزة للتسليم', color: '#3ecf8e' },
-      { id: 'u_d3', name: 'ديمو · التسويق', title: 'مسؤول التسويق', deptId: 'd_mkt', kind: 'demo', access: 'team', avail: 'away',
-        resp: 'محتوى ومتابعة العملاء المحتملين.', deliverables: 'محتوى أسبوعي وتقرير leads', color: '#ff8a5c' },
-      { id: 'u_d4', name: 'ديمو · خدمة العملاء', title: 'مسؤول الرد على العملاء', deptId: 'd_sup', kind: 'demo', access: 'team', avail: 'available',
-        resp: 'الرد على استفسارات العملاء والشكاوى.', deliverables: 'ردود وشكاوى مقفولة', color: '#b48bff' },
-      { id: 'u_d5', name: 'ديمو · القنوات', title: 'مسؤول النشر والردود', deptId: 'd_chan', kind: 'demo', access: 'team', avail: 'available',
-        resp: 'متابعة يوتيوب وفيسبوك وانستجرام وتيك توك: جدول النشر، الأرقام، والردود.', deliverables: 'تقرير أرقام أسبوعي + قائمة ردود متأخرة', color: '#ff7a9c' },
+      { id: 'u_owner', name: 'محمد', title: 'المالك', deptId: 'd_chan', kind: 'owner', access: 'owner', avail: 'available',
+        resp: 'بيتابع القنوات ومصادر الدخل والتعدين، وبيوافق على أي خطوة مالية.', deliverables: 'القرار النهائي لكل قسم', color: '#f0b429' },
+      { id: 'u_d5', name: 'ديمو · النشر', title: 'مسؤول النشر والجدول', deptId: 'd_chan', kind: 'demo', access: 'team', avail: 'available',
+        resp: 'جدول النشر على يوتيوب وفيسبوك وانستجرام وتيك توك، ومتابعة الأرقام.', deliverables: 'جدول نشر معتمد + تقرير أرقام أسبوعي', color: '#ff7a9c' },
+      { id: 'u_d8', name: 'ديمو · الردود', title: 'مسؤول الردود والتفاعل', deptId: 'd_chan', kind: 'demo', access: 'team', avail: 'busy',
+        resp: 'الرد على التعليقات والرسائل على كل الصفحات، وتجميع الأسئلة المتكررة.', deliverables: 'كل تعليق متأخر عليه رد', color: '#ff9fb8' },
       { id: 'u_d6', name: 'ديمو · دخل ومهام', title: 'باحث فرص ومهام مصغّرة', deptId: 'd_income', kind: 'demo', access: 'team', avail: 'busy',
         resp: 'يدور على شغل ومهام مصغّرة ومصادر دخل جديدة ويحوّلها لمهام لها مسؤول وتاريخ.', deliverables: 'قائمة فرص محوّلة لمهام على اللوحة', color: '#9ad14b' },
+      { id: 'u_d9', name: 'ديمو · تقييم الفرص', title: 'مقيّم فرص ومصادر دخل', deptId: 'd_income', kind: 'demo', access: 'team', avail: 'away',
+        resp: 'يجرّب المصادر الجديدة ويقيّم الربح المتوقع والوقت المطلوب قبل ما تتحول لمهمة.', deliverables: 'تقييم مكتوب لكل مصدر جديد', color: '#b6e06a' },
       { id: 'u_d7', name: 'ديمو · التعدين', title: 'متابع التعدين والمحافظ', deptId: 'd_mine', kind: 'demo', access: 'team', avail: 'away',
-        resp: 'متابعة مواقع التعدين والمحافظ وطلبات السحب.', deliverables: 'تقرير أرباح وطلبات سحب', color: '#7aa2ff' }
+        resp: 'متابعة مواقع التعدين والأرباح اليومية وطلبات السحب.', deliverables: 'تقرير أرباح أسبوعي', color: '#7aa2ff' },
+      { id: 'u_d10', name: 'ديمو · المحافظ', title: 'مسؤول المحافظ والسحب', deptId: 'd_mine', kind: 'demo', access: 'team', avail: 'available',
+        resp: 'متابعة أرصدة المحافظ والحد الأدنى للسحب وتجهيز طلبات السحب.', deliverables: 'طلب سحب مؤكد ورقم العملية', color: '#a5c4ff' }
     ];
     const today = localISO();
-    const plus = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return localISO(d); };
+    const plus = (n) => { const d2 = new Date(); d2.setDate(d2.getDate() + n); return localISO(d2); };
     const tasks = [
-      { id: 't1', title: 'تجهيز أوردر هوديز كابلز (٣ أطقم)', projectId: 'p1', ownerId: 'u_d2', deptId: 'd_prod', due: plus(-1), status: 'progress',
-        output: '٣ أطقم متغلفة وجاهزة للشحن', waiting: false, handoffs: [{ at: nowISO(), from: 'd_ops', to: 'd_prod', by: 'u_d1', what: 'أوردرين متأكدين + مقاسات', next: 'u_d2' }] },
-      { id: 't2', title: 'مراجعة أسعار الشحن للمحافظات', projectId: 'p1', ownerId: 'u_owner', deptId: 'd_man', due: today, status: 'review',
-        output: 'جدول أسعار محدّث', waiting: true, handoffs: [] },
-      { id: 't3', title: 'تصوير علب الهدايا الجديدة', projectId: 'p2', ownerId: 'u_d3', deptId: 'd_mkt', due: plus(2), status: 'progress',
-        output: '١٢ صورة + فيديو قصير', waiting: false, handoffs: [] },
-      { id: 't4', title: 'الرد على أسئلة العملاء على تيك توك', projectId: 'p1', ownerId: 'u_d4', deptId: 'd_sup', due: today, status: 'new',
-        output: 'كل التعليقات الجديدة عليها رد', waiting: false, handoffs: [] },
-      { id: 't5', title: 'تحديث صفحة المتجر', projectId: 'p3', ownerId: 'u_d1', deptId: 'd_ops', due: plus(4), status: 'new',
-        output: 'صفحة المنتجات محدّثة', waiting: false, handoffs: [] },
-      { id: 't6', title: 'تسليم عينة علبة هدية للعميل', projectId: 'p2', ownerId: 'u_d2', deptId: 'd_prod', due: plus(-3), status: 'done',
-        output: 'العينة اتسلمت وتأكد استلامها', waiting: false, handoffs: [{ at: nowISO(), from: 'd_mkt', to: 'd_prod', by: 'u_d3', what: 'طلب عينة + العنوان', next: 'u_d2' }] },
-      { id: 't7', title: 'خطة محتوى الأسبوع الجاي', projectId: 'p1', ownerId: 'u_d3', deptId: 'd_mkt', due: plus(1), status: 'progress',
-        output: '٥ أفكار محتوى جاهزة', waiting: false, handoffs: [] },
-      { id: 't8', title: 'مراجعة مصاريف الشهر', projectId: 'p3', ownerId: 'u_owner', deptId: 'd_man', due: plus(6), status: 'new',
-        output: 'تقرير مصاريف', waiting: false, handoffs: [] },
-      { id: 't9', title: 'جدول نشر الأسبوع على ٤ منصات', projectId: 'p4', ownerId: 'u_d5', deptId: 'd_chan', due: plus(1), status: 'progress',
-        output: 'جدول نشر معتمد لكل منصة', waiting: false, handoffs: [] },
-      { id: 't10', title: 'تقرير أرقام يوتيوب وتيك توك', projectId: 'p4', ownerId: 'u_d5', deptId: 'd_chan', due: today, status: 'new',
-        output: 'تقرير مشاهدة وتفاعل أسبوعي', waiting: false, handoffs: [] },
-      { id: 't11', title: 'الرد على التعليقات المتأخرة', projectId: 'p4', ownerId: 'u_d4', deptId: 'd_chan', due: plus(-2), status: 'progress',
-        output: 'كل تعليق متأخر عليه رد', waiting: false,
-        handoffs: [{ at: nowISO(), from: 'd_sup', to: 'd_chan', by: 'u_d4', what: 'لستة تعليقات محتاجة رد', next: 'u_d5' }] },
-      { id: 't12', title: 'تحويل ٣ فرص لمهام بمسؤول وتاريخ', projectId: 'p5', ownerId: 'u_d6', deptId: 'd_income', due: plus(2), status: 'progress',
-        output: '٣ مهام مسجلة على اللوحة بمسؤول وتاريخ', waiting: false, handoffs: [] },
-      { id: 't13', title: 'مراجعة فرص العمل والمهام الأسبوعية', projectId: 'p5', ownerId: 'u_d6', deptId: 'd_income', due: plus(-1), status: 'new',
-        output: 'أفضل ٥ فرص مختصرة', waiting: false, handoffs: [] },
-      { id: 't14', title: 'طلب سحب أرباح المحفظة', projectId: 'p5', ownerId: 'u_d7', deptId: 'd_mine', due: today, status: 'review',
-        output: 'طلب سحب مؤكد ورقم العملية', waiting: true, handoffs: [] },
-      { id: 't15', title: 'تحديث جدول مواقع التعدين', projectId: 'p5', ownerId: 'u_d7', deptId: 'd_mine', due: plus(3), status: 'new',
-        output: 'جدول محدّث بالحد الأدنى للسحب والربح اليومي', waiting: false, handoffs: [] }
+      { id: 't9', title: 'جدول نشر الأسبوع على يوتيوب وتيك توك', projectId: 'p4', ownerId: 'u_d5', deptId: 'd_chan', due: plus(1), status: 'progress',
+        output: 'جدول معتمد بالمواعيد لكل منصة', waiting: false, handoffs: [], demo: true },
+      { id: 't10', title: 'تقرير أرقام القنوات الأسبوعي', projectId: 'p4', ownerId: 'u_d5', deptId: 'd_chan', due: today, status: 'new',
+        output: 'تقرير مشاهدة وتفاعل لكل منصة', waiting: false, handoffs: [], demo: true },
+      { id: 't11', title: 'الرد على التعليقات والرسائل المتأخرة', projectId: 'p4', ownerId: 'u_d8', deptId: 'd_chan', due: plus(-1), status: 'progress',
+        output: 'كل تعليق متأخر عليه رد', waiting: false, handoffs: [], demo: true },
+      { id: 't12', title: 'تحويل ٣ فرص دخل لمهام بمسؤول وتاريخ', projectId: 'p5', ownerId: 'u_d6', deptId: 'd_income', due: plus(2), status: 'progress',
+        output: '٣ مهام مسجلة على اللوحة بمسؤول وتاريخ', waiting: false, handoffs: [], demo: true },
+      { id: 't13', title: 'مراجعة منصات المهام المصغّرة وتحديث القائمة', projectId: 'p5', ownerId: 'u_d6', deptId: 'd_income', due: plus(-1), status: 'new',
+        output: 'قائمة محدثة بأفضل ٥ منصات', waiting: false, handoffs: [], demo: true },
+      { id: 't14', title: 'تقييم مصدر دخل جديد', projectId: 'p5', ownerId: 'u_d9', deptId: 'd_income', due: plus(4), status: 'new',
+        output: 'تقييم: الربح المتوقع والوقت المطلوب', waiting: false, handoffs: [], demo: true },
+      { id: 't15', title: 'طلب سحب أرباح المحفظة', projectId: 'p6', ownerId: 'u_d10', deptId: 'd_mine', due: today, status: 'review',
+        output: 'طلب سحب مؤكد ورقم العملية', waiting: true, handoffs: [], demo: true },
+      { id: 't16', title: 'تحديث جدول مواقع التعدين والحد الأدنى للسحب', projectId: 'p6', ownerId: 'u_d10', deptId: 'd_mine', due: plus(3), status: 'new',
+        output: 'جدول محدّث بالمواقع والحد الأدنى', waiting: false, handoffs: [], demo: true },
+      { id: 't17', title: 'مراجعة أرباح الأسبوع ومقارنة المواقع', projectId: 'p6', ownerId: 'u_d7', deptId: 'd_mine', due: plus(1), status: 'progress',
+        output: 'تقرير أرباح أسبوعي', waiting: false, handoffs: [], demo: true }
     ];
-    const leads = [
-      { id: 'l1', name: 'عميل · استفسار تيك توك', stage: 'اتكلمنا', lastContact: plus(-2), nextAction: 'أبعت المقاسات والأسعار', nextDate: today, note: 'عايز طقم مقاس L و M' },
-      { id: 'l2', name: 'عميل · علبة هدايا', stage: 'عرض سعر', lastContact: plus(-5), nextAction: 'متابعة العرض', nextDate: plus(-1), note: 'مستني رد على السعر' },
-      { id: 'l3', name: 'عميل · متجر', stage: 'جديد', lastContact: plus(-7), nextAction: 'أول رسالة', nextDate: plus(1), note: '' }
-    ];
-    dep.forEach((x) => { x.demo = true; });
-    projects.forEach((x) => { x.demo = true; });
-    tasks.forEach((x) => { x.demo = true; x.createdAt = nowISO(); x.updatedAt = nowISO(); });
-    leads.forEach((x) => { x.demo = true; });
-    people.forEach((x) => { if (x.kind === 'demo') x.demo = true; });
+    tasks.forEach((x) => { x.createdAt = nowISO(); x.updatedAt = nowISO(); });
     return {
-      version: 1,
-      settings: { company: 'مكتب العمل', accent: '#f0b429', theme: 'dark', showLeads: true, layout: 'rooms', onboarded: false },
-      departments: dep, people, projects, tasks, leads,
+      version: 2,
+      settings: { company: 'مكتب العمل', accent: '#f0b429', theme: 'dark', showLeads: false, layout: 'rooms', onboarded: false },
+      departments: dep, people, projects, tasks, leads: [],
       events: [{ id: uid('e'), ts: nowISO(), type: 'seed', text: 'اتعملت داتا ديمو' }]
     };
   }
@@ -564,9 +533,35 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       if (!d || !d.people) return seed();
       d.settings = Object.assign({ company: 'مكتب العمل', accent: '#f0b429', theme: 'dark', showLeads: true, layout: 'rooms' }, d.settings || {});
       ['departments', 'people', 'projects', 'tasks', 'leads', 'events'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; });
-      return d;
+      return migrate(d);
     } catch (e) { return seed(); }
   }
+  // ترقية من النسخة 1: شيل كل الداتا الديمو القديمة (كانت فيها أقسام البراندات) وحط ديمو النسخة الجديدة
+  function migrate(d) {
+    if ((d.version || 1) >= 2) return d;
+    const fresh = seed();
+    d.departments = d.departments.filter((x) => !x.demo);
+    d.people = d.people.filter((x) => !x.demo);
+    d.tasks = d.tasks.filter((x) => !x.demo);
+    d.leads = (d.leads || []).filter((x) => !x.demo);
+    d.projects = d.projects.filter((x) => !x.demo);
+    const merge = (key) => fresh[key].forEach((x) => { if (!d[key].some((y) => y.id === x.id)) d[key].push(x); });
+    merge('departments'); merge('projects'); merge('tasks');
+    fresh.people.forEach((x) => { if (!d.people.some((y) => y.id === x.id)) d.people.push(x); });
+    d.people.forEach((p) => {
+      if (p.kind === 'owner' && !d.departments.some((x) => x.id === p.deptId)) p.deptId = fresh.departments[0].id;
+    });
+    d.tasks.forEach((t) => {
+      if (!d.people.some((p) => p.id === t.ownerId)) t.ownerId = '';
+      if (!d.departments.some((x) => x.id === t.deptId)) t.deptId = (d.departments[0] || {}).id || '';
+    });
+    d.settings = d.settings || {};
+    d.settings.showLeads = false;
+    d.version = 2;
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+    return d;
+  }
+
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('مش قادر أحفظ في المتصفح'); }
   }
@@ -1524,23 +1519,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   let THREE = window.THREE;
 
   const ZONE_POS = {
-    z1: { x: -10.2, z: 7.6 },
-    z2: { x: -10.2, z: 2.6 },
-    z3: { x: -10.2, z: -2.4 },
-    z4: { x: -10.2, z: -7.4 },
-    z5: { x: 10.2, z: 7.6 },
-    z6: { x: 10.2, z: 2.6 },
-    z7: { x: 10.2, z: -2.4 },
-    z8: { x: 10.2, z: -7.4 }
+    z1: { x: -5.6, z: 1.4 },
+    z2: { x: -8.6, z: -1.4 },
+    z3: { x: 0, z: -5.4 },
+    z4: { x: 8.6, z: -1.4 },
+    z5: { x: 5.6, z: 1.4 },
+    z6: { x: 0, z: 6.6 },
+    z7: { x: 0, z: -1.4 },
+    z8: { x: 8.6, z: -5.6 }
   };
-  const ROOM = { w: 30, d: 22 };
+  const ROOM = { w: 26, d: 18 };
 
   let renderer, scene, camera, clock;
   let holder = null, canvas = null;
   let running = false, raf = null;
   let avatars = [], pickables = [], zoneGroups = {};
   let boardMesh = null, logoMesh = null;
-  let cam = { x: 0.6, y: 1.62, z: 9.6, yaw: 0.05, pitch: -0.015 };
+  let cam = { x: 0, y: 1.62, z: 8.4, yaw: 0, pitch: -0.015 };
   let walk = null, keys = {}, drag = null, hovered = null;
   let mode = '3d';
   let ready = false;
@@ -1659,7 +1654,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     // شبابيك على الحيطة اليمين والشمال
     const skyMat = new THREE.MeshStandardMaterial({ color: 0x9fc6e8, emissive: 0x6fa8d6, emissiveIntensity: 0.85, roughness: 0.4 });
     const frameMat = mat(0x39424f, 0.7);
-    [-8, -2, 4].forEach((z2) => {
+    [-6, -1, 3].forEach((z2) => {
       [-1, 1].forEach((sx) => {
         const win = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.1), skyMat);
         win.position.set(sx * (ROOM.w / 2 - 0.14), 2.3, z2);
@@ -1682,25 +1677,25 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const lamp = cyl(0.045, 0.045, 1.1, 0x2b3440, 0, 1.55, -0.6);
     const shade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.34, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd9a0, emissiveIntensity: 0.5, side: THREE.DoubleSide }));
     shade.position.set(0, 2.12, -0.6); shade.scale.setScalar(0.8); rec.add(lamp, shade);
-    rec.position.set(-4.4, 0, 8.2);
+    rec.position.set(-4.2, 0, 7.2);
     rec.rotation.y = Math.PI / 2;
     scene.add(rec);
-    const recLight = new THREE.PointLight(0xffe3b8, 12, 9, 2); recLight.position.set(-4.4, 2.6, 8.0); scene.add(recLight);
+    const recLight = new THREE.PointLight(0xffe3b8, 12, 9, 2); recLight.position.set(-4.2, 2.6, 7.0); scene.add(recLight);
 
     // لوجو على حيطة الاستقبال
     const logo = labelSprite(S.settings.company || 'مكتب العمل', { size: 64, scale: 0.62, bg: 'rgba(16,20,26,.86)', color: '#ffffff' });
     logo.position.set(0, 2.42, 9.8); logo.scale.multiplyScalar(1.15);
     scene.add(logo); logoMesh = logo;
     const logo2 = labelSprite(S.settings.company || 'مكتب العمل', { size: 52, scale: 0.5, bg: 'rgba(16,20,26,.86)', color: '#ffffff' });
-    logo2.position.set(14.72, 2.1, -1.4); logo2.rotation.y = -Math.PI / 2; logo2.material.rotation = 0;
+    logo2.position.set(12.72, 2.1, -1.4); logo2.rotation.y = -Math.PI / 2; logo2.material.rotation = 0;
     scene.add(logo2);
 
     // نباتات
-    [[-1.6, 9.0], [2.0, 9.0], [-13.6, -9.6], [13.6, -9.6], [-13.6, 9.4], [13.6, 9.4]].forEach((p) => scene.add(plant(p[0], p[1])));
+    [[-1.4, 7.9], [2.2, 7.9], [-11.6, -7.6], [11.6, -7.6], [-11.6, 7.6], [11.6, 7.6]].forEach((p) => scene.add(plant(p[0], p[1])));
 
     // صالة في نص المكتب
     const lounge = new THREE.Group();
-    const lrug = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 3.8), new THREE.MeshStandardMaterial({ color: 0x55616f, roughness: 1 }));
+    const lrug = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 3.0), new THREE.MeshStandardMaterial({ color: 0x55616f, roughness: 1 }));
     lrug.rotation.x = -Math.PI / 2; lrug.position.y = 0.012; lounge.add(lrug);
     const sofa = (x, z, rot) => {
       const g2 = new THREE.Group();
@@ -1711,23 +1706,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       g2.position.set(x, 0, z); g2.rotation.y = rot || 0;
       return g2;
     };
-    lounge.add(sofa(-1.9, 0, Math.PI / 2), sofa(1.9, 0, -Math.PI / 2));
+    lounge.add(sofa(-1.6, 0, Math.PI / 2), sofa(1.6, 0, -Math.PI / 2));
     lounge.add(box(1.6, 0.06, 0.8, 0x6b4f3a, 0, 0.42, 0, 0.5));
     lounge.add(cyl(0.06, 0.06, 0.42, 0x2b3440, -0.6, 0.21, 0, 8));
     lounge.add(cyl(0.06, 0.06, 0.42, 0x2b3440, 0.6, 0.21, 0, 8));
-    lounge.add(plant(3.2, 1.7));
-    lounge.position.set(0, 0, 2.4);
+    lounge.add(plant(2.6, 1.4));
+    lounge.position.set(0, 0, 0.9);
     scene.add(lounge);
 
     // كراسي انتظار
-    scene.add(chair(-2.6, 8.6, Math.PI), chair(-1.2, 8.6, Math.PI));
+    scene.add(chair(-2.4, 7.6, Math.PI), chair(-1.0, 7.6, Math.PI));
 
     // سقف + بانلات نور
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.w, ROOM.d), new THREE.MeshStandardMaterial({ color: 0x6e7885, roughness: 1, emissive: 0x3c4653, emissiveIntensity: 1 }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = 3.92; ceil.receiveShadow = true;
     scene.add(ceil);
     const panelMat = new THREE.MeshStandardMaterial({ color: 0xfff4dd, emissive: 0xffeccb, emissiveIntensity: 1.1 });
-    const panels = [[-10.2, 7.6], [-10.2, 2.6], [-10.2, -2.4], [-10.2, -7.4], [10.2, 7.6], [10.2, 2.6], [10.2, -2.4], [10.2, -7.4], [-4.4, 8.2], [0, -6.8]];
+    const panels = [[-5.6, 1.4], [5.6, 1.4], [0, -5.4], [-4.2, 7.2], [-8.8, -5.2]];
     panels.forEach((p2) => {
       const pn = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.9), panelMat);
       pn.rotation.x = Math.PI / 2; pn.position.set(p2[0], 3.88, p2[1]);
@@ -1828,7 +1823,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function buildMeetingRoom() {
     const g = new THREE.Group();
-    g.position.set(0, 0, -6.8);
+    g.position.set(-8.8, 0, -5.2);
     const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.13, roughness: 0.05, metalness: 0, side: THREE.DoubleSide });
     const w = 6.4, d = 4.4, h = 2.3;
     const front = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), glassMat);
@@ -1908,11 +1903,11 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     panel.position.set(0, 0, 0.06);
     panel.userData = { kind: 'board' };
     g.add(frame, panel);
-    g.position.set(7.4, 1.75, -10.86);
+    g.position.set(6.4, 1.75, -8.86);
     scene.add(g); pickables.push(panel);
     boardMesh = panel;
     const lbl = labelSprite('اضغط على اللوحة تفتح المهام', { size: 32, scale: 0.22, color: '#9aa7b8' });
-    lbl.position.set(7.4, 3.25, -10.8);
+    lbl.position.set(6.4, 3.25, -8.8);
     scene.add(lbl);
     return g;
   }
@@ -1994,7 +1989,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     scene.add(sun);
     const fill = new THREE.DirectionalLight(0x9fc4ff, 0.35);
     fill.position.set(-8, 9, -10); scene.add(fill);
-    [[-10.2, 7.6], [-10.2, -2.4], [10.2, 7.6], [10.2, -2.4], [0, -6.8]].forEach((p) => {
+    [[-5.6, 1.4], [5.6, 1.4], [0, -5.4]].forEach((p) => {
       const pl = new THREE.PointLight(0xffe9c9, 5.5, 10, 2);
       pl.position.set(p[0], 2.75, p[1]); scene.add(pl);
     });
