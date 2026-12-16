@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
 <title>مكتب العمل · مكتب افتراضي 3D</title>
@@ -377,7 +379,6 @@ tr:last-child td{border-bottom:0}
     <section id="view-today" class="view"></section>
     <section id="view-ops" class="view"></section>
     <section id="view-team" class="view"></section>
-    <section id="view-leads" class="view"></section>
     <section id="view-settings" class="view"></section>
   </main>
 
@@ -518,7 +519,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     ];
     tasks.forEach((x) => { x.createdAt = nowISO(); x.updatedAt = nowISO(); });
     return {
-      version: 2,
+      version: 3,
       settings: { company: 'مكتب العمل', accent: '#f0b429', theme: 'dark', showLeads: false, layout: 'rooms', onboarded: false },
       departments: dep, people, projects, tasks, leads: [],
       events: [{ id: uid('e'), ts: nowISO(), type: 'seed', text: 'اتعملت داتا ديمو' }]
@@ -537,27 +538,46 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     } catch (e) { return seed(); }
   }
   // ترقية من النسخة 1: شيل كل الداتا الديمو القديمة (كانت فيها أقسام البراندات) وحط ديمو النسخة الجديدة
+  const CANON_DEPTS = ['إدارة القنوات والصفحات', 'البحث عن دخل ومهام', 'التعدين والأرباح الرقمية'];
+  const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+
+  // ترقية قسرية: أي قسم/شخص/مهمة مش من التلاتة المطلوبين بيتشال، مهما كان الـid أو الشكل
   function migrate(d) {
-    if ((d.version || 1) >= 2) return d;
+    if ((d.version || 1) >= 3) return d;
     const fresh = seed();
-    d.departments = d.departments.filter((x) => !x.demo);
-    d.people = d.people.filter((x) => !x.demo);
-    d.tasks = d.tasks.filter((x) => !x.demo);
-    d.leads = (d.leads || []).filter((x) => !x.demo);
-    d.projects = d.projects.filter((x) => !x.demo);
-    const merge = (key) => fresh[key].forEach((x) => { if (!d[key].some((y) => y.id === x.id)) d[key].push(x); });
-    merge('departments'); merge('projects'); merge('tasks');
-    fresh.people.forEach((x) => { if (!d.people.some((y) => y.id === x.id)) d.people.push(x); });
-    d.people.forEach((p) => {
-      if (p.kind === 'owner' && !d.departments.some((x) => x.id === p.deptId)) p.deptId = fresh.departments[0].id;
+    const keepDepts = (d.departments || []).filter((x) => CANON_DEPTS.indexOf(norm(x.name)) >= 0);
+    const byName = {};
+    keepDepts.forEach((x) => { byName[norm(x.name)] = x; });
+    // القسم الرسمي لكل اسم، وبنحافظ على تعديلات المستخدم لو عدّل الاسم/اللون
+    const depts = CANON_DEPTS.map((name) => {
+      const base = fresh.departments.find((x) => norm(x.name) === name);
+      const old = byName[name];
+      return old ? Object.assign({}, base, { color: old.color || base.color, slot: old.slot || base.slot }) : base;
     });
-    d.tasks.forEach((t) => {
-      if (!d.people.some((p) => p.id === t.ownerId)) t.ownerId = '';
-      if (!d.departments.some((x) => x.id === t.deptId)) t.deptId = (d.departments[0] || {}).id || '';
-    });
-    d.settings = d.settings || {};
-    d.settings.showLeads = false;
-    d.version = 2;
+    const ids = depts.map((x) => x.id);
+
+    // الناس: بنشيل كل الديمو القديم، ونسيب اللي المستخدم ضافه بنفسه لو قسمه لسه موجود
+    const userPeople = (d.people || []).filter((p) => !p.demo && p.kind !== 'owner' && ids.indexOf(p.deptId) >= 0);
+    const owner = (d.people || []).find((p) => p.kind === 'owner');
+    const ownerPerson = owner
+      ? Object.assign({}, fresh.people[0], { name: owner.name || fresh.people[0].name, deptId: ids.indexOf(owner.deptId) >= 0 ? owner.deptId : ids[0] })
+      : fresh.people[0];
+    const demoPeople = fresh.people.filter((p) => p.kind === 'demo');
+    const people = [ownerPerson].concat(userPeople, demoPeople);
+    const pids = people.map((p) => p.id);
+
+    // المهام: بنشيل كل الديمو القديم، ونسيب مهام المستخدم اللي مسؤولها لسه موجود
+    const userTasks = (d.tasks || []).filter((t) => !t.demo && pids.indexOf(t.ownerId) >= 0);
+    const tasks = fresh.tasks.concat(userTasks);
+
+    d.departments = depts;
+    d.people = people;
+    d.tasks = tasks;
+    d.projects = fresh.projects;
+    d.leads = [];
+    d.settings = Object.assign({}, fresh.settings, d.settings || {}, { showLeads: false });
+    d.version = 3;
+    d.events = [{ id: uid('e'), ts: nowISO(), type: 'migrate', text: 'اتحدّثت داتا المكتب للنسخة ٣' }];
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
     return d;
   }
@@ -661,7 +681,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     { id: 'today', label: 'النهاردة', icon: 'today' },
     { id: 'ops', label: 'التشغيل', icon: 'ops' },
     { id: 'team', label: 'الفريق', icon: 'team' },
-    { id: 'leads', label: 'العملاء', icon: 'leads', show: () => VO.S().settings.showLeads },
     { id: 'settings', label: 'الإعدادات', icon: 'settings', ownerOnly: true }
   ];
   let current = 'office';
@@ -761,7 +780,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (current === 'board') renderBoard();
     if (current === 'today') renderToday();
     if (current === 'team') renderTeam();
-    if (current === 'leads') renderLeads();
     if (current === 'ops') renderOps();
     if (current === 'settings' && window.Settings) window.Settings.renderSettings();
   }
@@ -822,7 +840,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       return '<div class="mini" data-act="task" data-id="' + t.id + '">' + (p ? avatar(p, 'sm') : '')
         + '<div class="txt"><b>' + esc(t.title) + '</b><span>' + dueLabel(t) + ' · ' + esc(p ? p.name : 'بدون مسؤول') + '</span></div></div>';
     };
-    const leadDue = S.settings.showLeads ? S.leads.filter((l) => l.nextDate && VO.daysDiff(l.nextDate) <= 0 && l.stage !== 'اتقفل' && l.stage !== 'خسارة') : [];
     $('#view-today').innerHTML = '<div class="wrap">'
       + demoBanner()
       + '<div class="h-row"><h1>لوحة النهاردة</h1><span class="sub">' + VO.fmtDate(VO.localISO()) + '</span></div>'
@@ -837,7 +854,6 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         return '<div class="mini" data-act="task" data-id="' + x.t.id + '"><div class="ic">⇄</div><div class="txt"><b>' + esc(from ? from.name : '—') + ' ← ' + esc(to ? to.name : '—') + '</b>'
           + '<span>' + esc(x.h.what || '') + ' · سلّمها ' + esc(by ? by.name : '—') + ' · المسؤول الجاي ' + esc(nx ? nx.name : '—') + ' · ' + VO.fmtWhen(x.h.at) + '</span></div></div>';
       }).join('') : emptyBox('مفيش تسليمات مسجلة')) + '</div>'
-      + (S.settings.showLeads ? '<div class="tcard"><h3>متابعات عملاء مستحقة</h3>' + (leadDue.length ? leadDue.map((l) => '<div class="mini" data-act="lead" data-id="' + l.id + '"><div class="ic">☎</div><div class="txt"><b>' + esc(l.name) + '</b><span>' + esc(l.nextAction || '') + ' · ' + VO.fmtShort(l.nextDate) + '</span></div></div>').join('') : emptyBox('مفيش متابعة مستحقة')) + '</div>' : '')
       + '</div></div>';
   }
 
@@ -1498,10 +1514,34 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (window.Office3D) {
       try { window.Office3D.init($('#canvas-holder')); } catch (e) { console.error(e); show3DFallback(); }
     }
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    }
+    setupServiceWorker();
   }
+  // ---------- تحديث النسخة ومسح الكاش القديم ----------
+  const BUILD = 'v3-2026-12-16';
+  function setupServiceWorker() {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (v) {
+        if (v && v.build && v.build !== BUILD && !sessionStorage.getItem('vo_reloaded')) {
+          sessionStorage.setItem('vo_reloaded', '1');
+          var jobs = [];
+          if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          Promise.all(jobs).then(function () { location.reload(); });
+        }
+      })
+      .catch(function () {});
+    if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) return;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js?v=' + BUILD, { updateViaCache: 'none' })
+      .then(function (reg) { try { reg.update(); } catch (e) {} })
+      .catch(function () {});
+  }
+
   function show3DFallback() {
     const box = $('#canvas-holder');
     if (box) box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);font-size:14px">المكتب الـ3D مش شغال على المتصفح ده. استخدم لوحة المهام أو لوحة النهاردة من الشريط تحت.</div>';

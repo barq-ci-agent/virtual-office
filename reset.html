@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>تصفير نسخة المكتب</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1116;color:#eef2f7;
+       font-family:"Segoe UI",system-ui,"Noto Kufi Arabic",Tahoma,sans-serif;padding:24px}
+  .card{max-width:420px;width:100%;background:#1a2029;border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:26px;text-align:center}
+  h1{font-size:19px;margin:0 0 10px}
+  p{font-size:13.5px;line-height:1.8;color:#9aa7b8;margin:0 0 18px}
+  b{color:#eef2f7}
+  button{background:#f0b429;color:#1a1206;border:0;border-radius:16px;padding:13px 22px;font-size:14px;font-weight:700;width:100%}
+  .ok{color:#3ecf8e}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>تصفير نسخة المكتب</h1>
+  <p id="st">بيمسح خدمة العمل القديمة والكاش والبيانات المحفوظة…</p>
+  <button id="go">افتح المكتب من جديد</button>
+</div>
+<script>
+(function () {
+  var st = document.getElementById('st');
+  function step(t) { st.textContent = t; }
+  async function run() {
+    try {
+      if ('serviceWorker' in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for (var i = 0; i < regs.length; i++) { await regs[i].unregister(); }
+        step('اتشالت خدمة العمل القديمة.');
+      }
+    } catch (e) {}
+    try {
+      if (window.caches) {
+        var keys = await caches.keys();
+        for (var j = 0; j < keys.length; j++) { await caches.delete(keys[j]); }
+        step('اتمسح الكاش القديم.');
+      }
+    } catch (e) {}
+    try {
+      localStorage.removeItem('virtual_office_v1');
+      sessionStorage.clear();
+      step('اتمسحت البيانات القديمة.');
+    } catch (e) {}
+    st.innerHTML = '<span class="ok">خلص.</span> جاري فتح المكتب من جديد…';
+    setTimeout(function () { location.replace('./?reset=' + Date.now()); }, 900);
+  }
+  document.getElementById('go').onclick = function () { location.replace('./?reset=' + Date.now()); };
+  run();
+})();
+</script>
+</body>
+</html>
