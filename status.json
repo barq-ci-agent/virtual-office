@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-12-16T15:35:00+02:00",
+  "channels": [
+    {
+      "name": "M HERO – هيرو (يوتيوب)",
+      "platform": "youtube",
+      "last_post": "2026-12-16T14:01:00+02:00",
+      "posts_today": 1,
+      "queue": "فيديو هالو جاهز للنشر 20:00",
+      "link": "https://youtube.com/shorts/cTjjDgZhUgo"
+    },
+    {
+      "name": "دقيقة دين (فيسبوك)",
+      "platform": "facebook",
+      "last_post": "2026-12-16T14:04:00+02:00",
+      "posts_today": 1,
+      "queue": "AR62 مجدول 20:00",
+      "link": "https://www.facebook.com/reel/1227974866323739/"
+    },
+    {
+      "name": "دقيقة دين (انستجرام)",
+      "platform": "instagram",
+      "last_post": "2026-12-16T14:08:00+02:00",
+      "posts_today": 1,
+      "queue": "AR62 مجدول 20:00",
+      "link": "https://www.instagram.com/da2i2atdeen/reel/DhAkV2tgIHF/"
+    }
+  ],
+  "tasks_done_today": [
+    {
+      "title": "نشر فيديو Minecraft Deep Freeze على قناة M HERO",
+      "owner": "M HERO",
+      "at": "2026-12-16T14:01:00+02:00",
+      "output": "https://youtube.com/shorts/cTjjDgZhUgo"
+    },
+    {
+      "title": "نشر ريل AR61 على فيسبوك وانستجرام",
+      "owner": "دقيقة دين",
+      "at": "2026-12-16T14:08:00+02:00",
+      "output": "https://www.instagram.com/da2i2atdeen/reel/DhAkV2tgIHF/"
+    }
+  ]
+}
